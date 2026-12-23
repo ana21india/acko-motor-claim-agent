@@ -1,10 +1,12 @@
 # Acko motor claim voice agent
 
-A voice agent, built on [Bolna](https://www.bolna.ai), for a motor insurance claim line. It speaks English and Hindi. A caller can register a new claim, check an existing one, or be passed to a person.
+A voice agent, built on [Bolna](https://www.bolna.ai), for a motor insurance claim line. It speaks English, Hindi and a mix of both. A caller can register a new claim or check an existing one.
+
+**Limit:** passing a caller to a person is simulated. The agent says the call is being transferred and the call ends. Nobody is dialled.
 
 This is a student exam prototype for Mesa School of Business. It uses test data and is not an official Acko product.
 
-**Status:** built and saved in Bolna. Text-chat testing has started: see [evals/results.md](evals/results.md). Claim lookups, transfers and voice calls are not tested yet. Latency and measured cost will be added here.
+**Status:** built and saved in Bolna. Text-chat testing has started: see [evals/results.md](evals/results.md). Claim lookups and voice calls are not tested yet. Latency and measured cost will be added here.
 
 ## How it works
 
@@ -18,7 +20,7 @@ flowchart LR
     LLM -->|verify_policy| API[(Claims API)]
     LLM -->|get_claim_status| API
     LLM -->|file_claim| API
-    LLM -->|Transfer Call| Human([Human colleague])
+    LLM -->|Simulated transfer| Human([Call ends])
 ```
 
 ## Call flow
@@ -27,7 +29,7 @@ flowchart LR
 flowchart TD
     A[Greeting] --> B[Policy number and date of birth]
     B --> C{verify_policy}
-    C -->|Two failed checks| H[Transfer to a person]
+    C -->|Two failed checks| H[Say the call is being transferred, then end it]
     C -->|Verified| D{What does the caller need?}
     D -->|Claim status| E[get_claim_status]
     E --> F{Claim on the verified policy?}
@@ -59,8 +61,9 @@ flowchart TD
 | [agent/tools/verify_policy.json](agent/tools/verify_policy.json) | Checks policy number and date of birth |
 | [agent/tools/get_claim_status.json](agent/tools/get_claim_status.json) | Looks up an existing claim |
 | [agent/tools/file_claim.json](agent/tools/file_claim.json) | Registers a new claim |
-| [agent/tools/transfer_call.md](agent/tools/transfer_call.md) | Settings for Bolna's built-in Transfer Call |
-| [evals/cases.json](evals/cases.json) | 28 test conversations with expected behaviour |
+| [agent/tools/transfer_call.md](agent/tools/transfer_call.md) | How the simulated transfer works, and settings for a real one |
+| [agent/hangup.md](agent/hangup.md) | Rules for when the call ends |
+| [evals/cases.json](evals/cases.json) | 31 test conversations with expected behaviour |
 | [evals/run_local.py](evals/run_local.py) | Local checks, plus optional live API checks |
 | [evals/results.md](evals/results.md) | Test log |
 
@@ -82,7 +85,7 @@ flowchart TD
 2. Paste `agent/prompt.md` into the prompt and `agent/welcome.md` into the welcome messages.
 3. Apply the settings above.
 4. In the Tools tab, add each JSON file as a custom function. Replace `<CLASS_KEY>` with the API key inside Bolna only.
-5. Add Transfer Call using `agent/tools/transfer_call.md`. Replace `<TRANSFER_NUMBER>` inside Bolna only.
+5. In the Agent tab, turn on Hangup using a prompt and paste `agent/hangup.md`.
 6. Save the agent.
 
 No keys or phone numbers are stored in this repository.

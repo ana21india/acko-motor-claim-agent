@@ -44,6 +44,8 @@ def files():
         "future dates refused": "If the date is after today",
         "lapsed policy not filed": "do not call file_claim",
         "failure line for tools": "IF A TOOL FAILS",
+        "mixed Hindi and English handled": "Both mixed in one sentence",
+        "transfer line present": "Your call is being transferred to a colleague now.",
     }.items():
         check(f"prompt: {label}", needle in prompt)
     for value in ("collision", "theft", "flood", "fire", "glass", "other"):
@@ -51,7 +53,7 @@ def files():
 
     cases = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))["cases"]
     ids = [c["id"] for c in cases]
-    known = set(expected) | {"transfer_call"}
+    known = set(expected)
     check("cases: ids are unique", len(ids) == len(set(ids)))
     check("cases: all 17 pack cases present", sum(c["source"] == "pack" for c in cases) == 17)
     check("cases: only known tools used", all(set(c["tools"] + c["forbidden_tools"]) <= known for c in cases))
