@@ -6,7 +6,7 @@ A voice agent, built on [Bolna](https://www.bolna.ai), for a motor insurance cla
 
 This is a student exam prototype for Mesa School of Business. It uses test data and is not an official Acko product.
 
-**Status:** built and saved in Bolna. Text-chat testing has started: see [evals/results.md](evals/results.md). Claim lookups and voice calls are not tested yet. Latency and measured cost will be added here.
+**Status:** built and saved in Bolna. In text chat, 21 of 31 test cases pass, 8 are partly right and 2 need a spoken call: see [evals/results.md](evals/results.md). Voice calls are not tested yet. Latency and measured cost will be added here.
 
 ## How it works
 
