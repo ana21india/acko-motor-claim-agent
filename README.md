@@ -60,6 +60,7 @@ flowchart TD
 
 | File | What it is |
 |---|---|
+| [ONE_PAGER.md](ONE_PAGER.md) | Latency, cost and business note |
 | [agent/prompt.md](agent/prompt.md) | The agent prompt, shared by both languages |
 | [agent/welcome.md](agent/welcome.md) | Greeting, silence reminder and closing line, in both languages |
 | [agent/tools/verify_policy.json](agent/tools/verify_policy.json) | Checks policy number and date of birth |
