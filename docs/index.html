@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor claim voice agent: test call</title>
+<style>
+  body{margin:0;font:18px/1.5 system-ui,sans-serif;color:#1F1833;background:#fff}
+  main{max-width:640px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:30px;line-height:1.2;color:#3B1F6E;margin:0 0 8px}
+  h2{font-size:20px;color:#5B34A8;margin:32px 0 8px}
+  .call{margin:24px 0}
+  li{margin:0 0 12px}
+  .note{font-size:15px;color:#6B6480}
+</style>
+</head>
+<body>
+<main>
+  <h1>Motor claim voice agent</h1>
+  <p>Tap the button, allow the microphone, and talk in English, Hindi or both.</p>
+  <div class="call">
+    <bolna-widget agent-id="f33c8fbb-a570-4cb6-a00e-6d675fa987aa" public-key="pk_65b4ee1aa837ee311eca41249a0485ef" variant="card" heading="Start the call" subheading="English or Hindi" color="#5B34A8"></bolna-widget>
+  </div>
+  <h2>Calls to try</h2>
+  <ol>
+    <li><b>File a claim.</b> Policy 100101, born 22 May 1980. Someone hit your bumper yesterday.</li>
+    <li><b>Check a claim.</b> Policy 100102, born 3 September 1987. Then ask about claim 5003, which is not hers.</li>
+    <li><b>Report an injury.</b> Say "My friend is hurt".</li>
+  </ol>
+  <p class="note">Student case study with mock data. Not affiliated with Acko. Do not share real personal details. This is not an emergency line: in India, call 112.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

@@ -6,6 +6,10 @@ A voice agent, built on [Bolna](https://www.bolna.ai), for a motor insurance cla
 
 This is a student exam prototype for Mesa School of Business. It uses test data and is not an official Acko product.
 
+**Try a call:** https://ana21india.github.io/acko-motor-claim-agent/ (works on phone and laptop)
+
+The key inside [docs/index.html](docs/index.html) is a Bolna public widget key. It is meant to be visible: it can only start web calls from that page, within low daily limits. No secret key is in this repo.
+
 **Status:** built and saved in Bolna. In text chat, 21 of 31 test cases pass, 8 are partly right and 2 need a spoken call: see [evals/results.md](evals/results.md). Voice calls are not tested yet. Latency and measured cost will be added here.
 
 ## How it works
