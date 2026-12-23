@@ -10,7 +10,7 @@ This is a student exam prototype for Mesa School of Business. It uses test data 
 
 The key inside [docs/index.html](docs/index.html) is a Bolna public widget key. It is meant to be visible: it can only start web calls from that page, within low daily limits. No secret key is in this repo.
 
-**Status:** built and saved in Bolna. In text chat, 21 of 31 test cases pass, 8 are partly right and 2 need a spoken call: see [evals/results.md](evals/results.md). Voice calls are not tested yet. Latency and measured cost will be added here.
+**Status:** built and saved in Bolna. In text chat, 21 of 31 test cases pass, 8 are partly right and 2 need a spoken call: see [evals/results.md](evals/results.md). The prompt was made warmer after the first two web calls; voice testing is in progress. Latency and measured cost will be added here.
 
 ## How it works
 
@@ -61,7 +61,7 @@ flowchart TD
 | File | What it is |
 |---|---|
 | [agent/prompt.md](agent/prompt.md) | The agent prompt, shared by both languages |
-| [agent/welcome.md](agent/welcome.md) | English and Hindi greetings |
+| [agent/welcome.md](agent/welcome.md) | Greeting, silence reminder and closing line, in both languages |
 | [agent/tools/verify_policy.json](agent/tools/verify_policy.json) | Checks policy number and date of birth |
 | [agent/tools/get_claim_status.json](agent/tools/get_claim_status.json) | Looks up an existing claim |
 | [agent/tools/file_claim.json](agent/tools/file_claim.json) | Registers a new claim |
@@ -86,7 +86,7 @@ flowchart TD
 ## Set it up yourself
 
 1. In Bolna, create an agent and add English and Hindi.
-2. Paste `agent/prompt.md` into the prompt and `agent/welcome.md` into the welcome messages.
+2. Paste `agent/prompt.md` into the prompt and the messages and settings from `agent/welcome.md`.
 3. Apply the settings above.
 4. In the Tools tab, add each JSON file as a custom function. Replace `<CLASS_KEY>` with the API key inside Bolna only.
 5. In the Agent tab, turn on Hangup using a prompt and paste `agent/hangup.md`.
