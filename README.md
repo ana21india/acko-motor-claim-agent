@@ -1,0 +1,85 @@
+# Acko motor claim voice agent
+
+A voice agent, built on [Bolna](https://www.bolna.ai), for a motor insurance claim line. It speaks English and Hindi. A caller can register a new claim, check an existing one, or be passed to a person.
+
+This is a student exam prototype for Mesa School of Business. It uses test data and is not an official Acko product.
+
+**Status:** built and saved in Bolna. Testing has not started yet. Test results, latency and measured cost will be added here.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Caller([Caller]) <--> Bolna[Bolna call handling]
+    Bolna --> STT[Speech to text<br/>Sarvam saaras:v3]
+    STT --> LLM[Language model<br/>gpt-6-luna + prompt.md]
+    LLM --> TTS[Text to speech<br/>Sarvam Bulbul v3, Priya]
+    TTS --> Bolna
+    LLM -->|verify_policy| API[(Claims API)]
+    LLM -->|get_claim_status| API
+    LLM -->|file_claim| API
+    LLM -->|Transfer Call| Human([Human colleague])
+```
+
+## Call flow
+
+```mermaid
+flowchart TD
+    A[Greeting] --> B[Policy number and date of birth]
+    B --> C{verify_policy}
+    C -->|Two failed checks| H[Transfer to a person]
+    C -->|Verified| D{What does the caller need?}
+    D -->|Claim status| E[get_claim_status]
+    E --> F{Claim on the verified policy?}
+    F -->|Yes| G[Status, next step, pending documents]
+    F -->|No| I[Decline and share nothing]
+    D -->|New claim| J{Policy active?}
+    J -->|Lapsed| K[Explain and offer a colleague]
+    J -->|Active| L[Collect details and read them back]
+    L -->|Clear yes| M[file_claim, then read out the claim number]
+    L -->|Correction| L
+    X[Injury, dispute or request for a person, at any point] --> H
+```
+
+## Safety rules in the prompt
+
+- An injury comes before everything else, including verification.
+- Nothing about a policy or claim is shared until the caller is verified.
+- A claim on someone else's policy is never described.
+- A claim is filed only after a full read-back and a clear yes.
+- The agent never states or promises an amount or an approval.
+- If a tool fails, the agent says so and offers a person. It does not guess.
+
+## Files
+
+| File | What it is |
+|---|---|
+| [agent/prompt.md](agent/prompt.md) | The agent prompt, shared by both languages |
+| [agent/welcome.md](agent/welcome.md) | English and Hindi greetings |
+| [agent/tools/verify_policy.json](agent/tools/verify_policy.json) | Checks policy number and date of birth |
+| [agent/tools/get_claim_status.json](agent/tools/get_claim_status.json) | Looks up an existing claim |
+| [agent/tools/file_claim.json](agent/tools/file_claim.json) | Registers a new claim |
+| [agent/tools/transfer_call.md](agent/tools/transfer_call.md) | Settings for Bolna's built-in Transfer Call |
+
+## Bolna settings
+
+| Setting | Value |
+|---|---|
+| Languages | English (default) and Hindi, switched when requested or detected |
+| Model | gpt-6-luna, 250 tokens, low reasoning effort |
+| Speech to text | Sarvam saaras:v3 |
+| Voice | Sarvam Bulbul v3, Priya, in both languages |
+| Silence | Checks in after 10 seconds, hangs up after 20 |
+| Maximum call length | 8 minutes |
+| Listed rate | $0.04 a minute, as shown in Bolna |
+
+## Set it up yourself
+
+1. In Bolna, create an agent and add English and Hindi.
+2. Paste `agent/prompt.md` into the prompt and `agent/welcome.md` into the welcome messages.
+3. Apply the settings above.
+4. In the Tools tab, add each JSON file as a custom function. Replace `<CLASS_KEY>` with the API key inside Bolna only.
+5. Add Transfer Call using `agent/tools/transfer_call.md`. Replace `<TRANSFER_NUMBER>` inside Bolna only.
+6. Save the agent.
+
+No keys or phone numbers are stored in this repository.

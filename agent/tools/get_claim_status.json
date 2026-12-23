@@ -1,0 +1,27 @@
+{
+  "name": "get_claim_status",
+  "description": "Use this only after verified is true, when the caller asks about an existing claim. Use the claim ID the caller says, or the one in open_claims. Compare policy_number in the result with the verified policy before saying anything.",
+  "pre_call_message": "Okay. One moment, please.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "claim_id": {
+        "type": "string",
+        "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits. English digits only, no spaces."
+      }
+    },
+    "required": [
+      "claim_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "claim_id": "%(claim_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {}
+  }
+}
