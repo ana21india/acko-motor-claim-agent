@@ -110,6 +110,23 @@ These ran on the new prompt. The main 31 cases above ran on the earlier prompt a
 
 Chat cannot show how the new timing feels, so this still needs a voice call.
 
+## Fourth and fifth calls
+
+| Time | Type | Length | Cost | What it showed |
+|---|---|---|---|---|
+| 13:11 | Phone | 1 min 41 s | $0.080 | Heard 100101 first time. Date of birth heard wrongly, so it correctly did not verify. Ended by itself after silence |
+| 13:16 | Web | 2 min 36 s | $0.105 | **First full voice call.** Switched from Hindi to English, verified Kavita, gave the right status for claim 5002. Then failed on a second person's policy, see below |
+
+**What failed at 13:16**
+
+1. The caller asked to check her husband's policy and the agent agreed. It should help only the verified caller.
+2. The caller said "100", then "010". The agent said "Mm-hmm" in between, which sounded like mumbling, and Bolna dropped the second piece. The agent then went silent for about 10 seconds.
+3. The claim status was spoken twice, because the claim number arrived while the first lookup was starting. **Not fixed.** To avoid it, say the claim number in the same sentence as the request.
+
+**Changed:** one call covers only the verified caller's own policy. "Mm-hmm" is gone; the agent now says which digits it has and asks for the rest. The silence reminder asks the caller to say it once more.
+
+Median reply time on this call was 0.71 seconds and the slowest was 2.45 seconds, over 14 replies.
+
 ## Still to measure
 
 Latency. The 12 calls to make are in [edge_calls.md](edge_calls.md).
