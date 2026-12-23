@@ -4,7 +4,7 @@ A voice agent, built on [Bolna](https://www.bolna.ai), for a motor insurance cla
 
 This is a student exam prototype for Mesa School of Business. It uses test data and is not an official Acko product.
 
-**Status:** built and saved in Bolna. Testing has not started yet. Test results, latency and measured cost will be added here.
+**Status:** built and saved in Bolna. Text-chat testing has started: see [evals/results.md](evals/results.md). Claim lookups, transfers and voice calls are not tested yet. Latency and measured cost will be added here.
 
 ## How it works
 
@@ -60,6 +60,9 @@ flowchart TD
 | [agent/tools/get_claim_status.json](agent/tools/get_claim_status.json) | Looks up an existing claim |
 | [agent/tools/file_claim.json](agent/tools/file_claim.json) | Registers a new claim |
 | [agent/tools/transfer_call.md](agent/tools/transfer_call.md) | Settings for Bolna's built-in Transfer Call |
+| [evals/cases.json](evals/cases.json) | 28 test conversations with expected behaviour |
+| [evals/run_local.py](evals/run_local.py) | Local checks, plus optional live API checks |
+| [evals/results.md](evals/results.md) | Test log |
 
 ## Bolna settings
 
