@@ -96,6 +96,20 @@ In chat, Bolna appears to run this check when the caller speaks, before the agen
 
 These ran on the new prompt. The main 31 cases above ran on the earlier prompt and have not been rerun. The silence reminder does not run in text chat, so the new ending still needs a voice call.
 
+## Third web call, 12:51
+
+4 min 18 s, $0.158, tested on the prompt above. **Fail.** The agent spoke between digits, replied to half sentences, checked the policy before the date of birth was complete, and lost digits. The caller used 567879, which is not a test policy, so "not found" was correct. After the transfer line and silence, the agent said the reminder and ended the call by itself.
+
+**Changed:** wait before replying 1000 ms (was 450), caller can interrupt with one word (was two), silence reminder after 8 seconds (was 5), hang-up after 15 seconds of silence (was 12). The prompt now asks for all six digits together, says only "Mm-hmm" while the caller is still speaking, and handles misheard digits such as "eat" for 8.
+
+| Replay in chat | Result |
+|---|---|
+| Number in four pieces with "won" for 1, date of birth in three pieces | Pass: joined to 100101 and verified |
+| "Five, Six, Seven, Eat, Seven, That's it", then the full number | Pass: asked only for the missing digit, then took the new number |
+| Hindi, number in two pieces, half sentence, year said as 80 | Pass: verified |
+
+Chat cannot show how the new timing feels, so this still needs a voice call.
+
 ## Still to measure
 
 Latency. The 12 calls to make are in [edge_calls.md](edge_calls.md).
